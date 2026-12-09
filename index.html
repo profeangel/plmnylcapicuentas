@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F472B6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CapiCuentas">
+  <meta name="description" content="CapiCuentas: control simple y lindo de cuentas entre Enyel, Palema y Azul.">
+  <title>CapiCuentas · Enyel, Palema & Azul</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb-pink" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-teal" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="CapiCuentas" class="brand-avatar" onerror="this.onerror=null;this.src='./icons/favicon.svg';">
+        <div class="brand-text">
+          <h1 class="brand-title">CapiCuentas</h1>
+          <p class="brand-subtitle">Enyel · Palema · Azul</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-sync" class="icon-btn" type="button" aria-label="Sincronizar datos" title="Sincronizar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </button>
+        <button id="btn-theme" class="icon-btn" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <button id="btn-info" class="icon-btn" type="button" aria-label="Información e instalación" title="Información y acceso directo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Demo Banner -->
+    <div id="demo-banner" class="demo-banner hidden" role="status">
+      <div class="demo-banner-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span><strong>Modo Demo local</strong> · Sin Google Sheets conectado aún</span>
+      </div>
+      <button id="btn-open-info-banner" class="demo-banner-btn" type="button">Ver guía</button>
+    </div>
+
+    <main class="app-main">
+      <!-- Saldo de Azul Card -->
+      <section class="card azul-card" aria-labelledby="azul-card-heading">
+        <div class="azul-card-top">
+          <div>
+            <span class="azul-pill-tag" id="azul-card-heading">Cuenta común · Azul</span>
+            <div class="azul-balance-row">
+              <span id="azul-balance-amount" class="azul-balance-amount">$0</span>
+            </div>
+            <p id="azul-balance-meta" class="azul-balance-meta">Sin saldo registrado todavía</p>
+          </div>
+          <button id="btn-update-azul" class="btn btn-azul-update" type="button">
+            Actualizar
+          </button>
+        </div>
+
+        <div class="azul-history-bar">
+          <button id="btn-toggle-azul-history" class="text-link-btn" type="button" aria-expanded="false">
+            <span>Historial de saldo</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="azul-history-panel" class="azul-history-panel hidden">
+          <ul id="azul-history-list" class="azul-history-list"></ul>
+        </div>
+      </section>
+
+      <!-- 3 Pairwise Balances -->
+      <section class="section" aria-labelledby="balances-heading">
+        <div class="section-header">
+          <h2 id="balances-heading" class="section-title">Balances</h2>
+          <span class="section-hint">Saldos acumulados</span>
+        </div>
+        <div id="balances-list" class="balances-grid"></div>
+      </section>
+
+      <!-- Movements History -->
+      <section class="section" aria-labelledby="movements-heading">
+        <div class="section-header">
+          <h2 id="movements-heading" class="section-title">Movimientos</h2>
+          <span id="movements-summary" class="section-hint"></span>
+        </div>
+
+        <!-- Month Filter -->
+        <div class="month-bar">
+          <div class="month-nav">
+            <button id="btn-prev-month" class="month-arrow" type="button" aria-label="Mes anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span id="month-label" class="month-label">Diciembre 2026</span>
+            <button id="btn-next-month" class="month-arrow" type="button" aria-label="Mes siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <button id="btn-all-months" class="pill-toggle" type="button" aria-pressed="false">Todos</button>
+        </div>
+
+        <!-- Relationship Filter -->
+        <div class="filter-pills" role="group" aria-label="Filtrar por relación">
+          <button class="filter-pill active" type="button" data-pair-filter="all">Todos</button>
+          <button class="filter-pill" type="button" data-pair-filter="Enyel|Palema">Enyel ↔ Palema</button>
+          <button class="filter-pill" type="button" data-pair-filter="Enyel|Azul">Enyel ↔ Azul</button>
+          <button class="filter-pill" type="button" data-pair-filter="Palema|Azul">Palema ↔ Azul</button>
+        </div>
+
+        <div id="movements-list" class="movements-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Action Button -->
+  <div class="fab-wrap">
+    <button id="btn-new-movement" class="fab" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14"/><path d="M5 12h14"/>
+      </svg>
+      <span>Nuevo movimiento</span>
+    </button>
+  </div>
+
+  <!-- Modal: Create / Edit Movement -->
+  <div id="modal-movement" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-movement-title">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 id="modal-movement-title" class="modal-title">Nuevo movimiento</h3>
+        <button id="btn-close-movement" class="modal-close" type="button" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="movement-tabs" class="segmented-tabs" role="tablist">
+        <button class="segmented-tab active" type="button" role="tab" data-tab="deuda" aria-selected="true">Deuda / Cargo</button>
+        <button class="segmented-tab" type="button" role="tab" data-tab="pago" aria-selected="false">Abono / Pago</button>
+        <button class="segmented-tab" type="button" role="tab" data-tab="cuota" aria-selected="false">Cuota mensual</button>
+      </div>
+
+      <form id="form-movement" class="modal-body" novalidate>
+        <!-- Standard Panel (Deuda / Pago) -->
+        <div id="panel-standard">
+          <div class="pair-selector-row">
+            <div class="field">
+              <label id="label-de" for="select-de">¿Quién debe?</label>
+              <select id="select-de" class="input select-input">
+                <option value="Enyel">Enyel</option>
+                <option value="Palema">Palema</option>
+                <option value="Azul">Azul</option>
+              </select>
+            </div>
+
+            <button id="btn-swap-entities" class="swap-btn" type="button" aria-label="Intercambiar personas" title="Intercambiar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m7 16-4-4 4-4"/><path d="M3 12h18"/><path d="m17 8 4 4-4 4"/>
+              </svg>
+            </button>
+
+            <div class="field">
+              <label id="label-para" for="select-para">¿A quién le debe?</label>
+              <select id="select-para" class="input select-input">
+                <option value="Palema">Palema</option>
+                <option value="Enyel">Enyel</option>
+                <option value="Azul">Azul</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-monto">Monto (pesos)</label>
+            <div class="amount-row">
+              <div class="amount-input-wrap">
+                <span class="currency-prefix">$</span>
+                <input id="input-monto" class="input amount-input" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              </div>
+              <button id="btn-half-monto" class="half-btn" type="button" title="Dividir monto en 2">÷2</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-asunto">Asunto</label>
+            <input id="input-asunto" class="input" type="text" placeholder="Ej: Almuerzo, supermercado, depósito..." maxlength="80">
+          </div>
+
+          <div class="two-col-row">
+            <div class="field">
+              <label for="input-fecha">Fecha</label>
+              <input id="input-fecha" class="input" type="date">
+            </div>
+            <div class="field">
+              <label for="input-notas">Nota (opcional)</label>
+              <input id="input-notas" class="input" type="text" placeholder="Detalle extra..." maxlength="120">
+            </div>
+          </div>
+
+          <div id="movement-preview" class="preview-box">
+            Completa el monto para ver el resumen.
+          </div>
+        </div>
+
+        <!-- Cuota Mensual Panel -->
+        <div id="panel-cuota" class="hidden">
+          <div class="two-col-row">
+            <div class="field">
+              <label for="cuota-month">Mes de la cuota</label>
+              <input id="cuota-month" class="input" type="month">
+            </div>
+            <div class="field">
+              <label for="input-cuota-total">Total ÷ 2 (opcional)</label>
+              <div class="amount-row">
+                <div class="amount-input-wrap">
+                  <span class="currency-prefix">$</span>
+                  <input id="input-cuota-total" class="input amount-input" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+                </div>
+                <button id="btn-split-cuota" class="half-btn" type="button" title="Dividir en 50/50">50/50</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col-row">
+            <div class="field">
+              <label for="input-cuota-enyel">Aporte Enyel → Azul</label>
+              <div class="amount-input-wrap">
+                <span class="currency-prefix">$</span>
+                <input id="input-cuota-enyel" class="input amount-input" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="input-cuota-palema">Aporte Palema → Azul</label>
+              <div class="amount-input-wrap">
+                <span class="currency-prefix">$</span>
+                <input id="input-cuota-palema" class="input amount-input" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-cuota-asunto">Asunto</label>
+            <input id="input-cuota-asunto" class="input" type="text" placeholder="Cuota mensual Diciembre 2026" maxlength="80">
+          </div>
+
+          <div class="two-col-row">
+            <div class="field">
+              <label for="input-cuota-fecha">Fecha</label>
+              <input id="input-cuota-fecha" class="input" type="date">
+            </div>
+            <div class="field">
+              <label for="input-cuota-notas">Nota (opcional)</label>
+              <input id="input-cuota-notas" class="input" type="text" placeholder="Ej: Gastos fijos del mes" maxlength="120">
+            </div>
+          </div>
+
+          <div id="cuota-preview" class="preview-box">
+            Ingresa el monto que le toca aportar a Enyel y/o Palema hacia Azul.
+          </div>
+        </div>
+
+        <!-- Inline Delete Confirmation -->
+        <div id="delete-confirm-box" class="delete-confirm-box hidden">
+          <p>¿Seguro que quieres eliminar este movimiento?</p>
+          <div class="delete-confirm-actions">
+            <button id="btn-cancel-delete" class="btn btn-soft" type="button">Cancelar</button>
+            <button id="btn-confirm-delete" class="btn btn-danger" type="button">Sí, eliminar</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-delete-movement" class="btn btn-danger-outline hidden" type="button">Eliminar</button>
+          <button id="btn-submit-movement" class="btn btn-primary btn-grow" type="submit">Guardar movimiento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Update Saldo Azul -->
+  <div id="modal-azul" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-azul-title">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 id="modal-azul-title" class="modal-title">Actualizar saldo de Azul</h3>
+        <button id="btn-close-azul" class="modal-close" type="button" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-azul" class="modal-body" novalidate>
+        <p class="modal-helper">Ingresa el saldo actual disponible en la cuenta común Azul para tenerlo siempre a mano.</p>
+        <div class="field">
+          <label for="input-azul-monto">Saldo actual de Azul</label>
+          <div class="amount-input-wrap">
+            <span class="currency-prefix">$</span>
+            <input id="input-azul-monto" class="input amount-input" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="input-azul-nota">Nota (opcional)</label>
+          <input id="input-azul-nota" class="input" type="text" placeholder="Ej: Después de pagar arriendo y luz" maxlength="100">
+        </div>
+        <div class="modal-footer">
+          <button id="btn-submit-azul" class="btn btn-primary btn-grow" type="submit">Guardar saldo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Info & Install Guide -->
+  <div id="modal-info" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-info-title">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 id="modal-info-title" class="modal-title">Acerca de CapiCuentas</h3>
+        <button id="btn-close-info" class="modal-close" type="button" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body info-body">
+        <div class="info-card">
+          <span class="info-label">Estado de conexión</span>
+          <p id="info-connection-status" class="info-value">Modo Demo (almacenamiento local)</p>
+        </div>
+
+        <div id="pwa-install-box" class="info-card hidden">
+          <span class="info-label">Instalar en este dispositivo</span>
+          <p class="info-desc">Agrega CapiCuentas a tu pantalla de inicio como si fuera una app nativa.</p>
+          <button id="btn-pwa-install" class="btn btn-primary btn-sm" type="button">Instalar CapiCuentas</button>
+        </div>
+
+        <div class="info-card">
+          <span class="info-label">Acceso directo en el celular</span>
+          <ul class="guide-list">
+            <li><strong>Android (Chrome):</strong> menú ⋮ → <em>"Agregar a la pantalla principal"</em> o <em>"Instalar aplicación"</em>.</li>
+            <li><strong>iPhone (Safari):</strong> botón Compartir ↑ → <em>"Agregar a inicio"</em>.</li>
+          </ul>
+        </div>
+
+        <div id="demo-controls-box" class="info-card hidden">
+          <span class="info-label">Controles del Modo Demo</span>
+          <p class="info-desc">Para conectar tu Google Sheet, pega la URL de Apps Script en <code>config.js</code> (mira <code>SETUP.md</code>).</p>
+          <div class="demo-actions-row">
+            <button id="btn-demo-seed" class="btn btn-soft btn-sm" type="button">Restaurar ejemplos</button>
+            <button id="btn-demo-clear" class="btn btn-danger-outline btn-sm" type="button">Dejar en cero</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
