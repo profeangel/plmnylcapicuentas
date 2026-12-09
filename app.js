@@ -492,6 +492,37 @@
     }
   }
 
+  const TANGERINE_SVG = (size = 18) => `
+    <svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;">
+      <ellipse cx="16" cy="19" rx="10" ry="8.5" fill="#F59432"/>
+      <ellipse cx="13" cy="16" rx="3" ry="1.8" fill="#FFC37A" opacity="0.85"/>
+      <path d="M16 11 C16 7.5 17.5 6 19 5.5" fill="none" stroke="#5A3E2E" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M17.5 9 C22 5.5 27.5 7 26.5 11.5 C23 12.5 19.5 11.5 17.5 9 Z" fill="#2AAD67"/>
+    </svg>
+  `;
+
+  const CAPY_EMPTY_SVG = `
+    <svg class="empty-state-capy" viewBox="0 0 96 96" aria-hidden="true">
+      <rect width="96" height="96" rx="28" fill="#FEF4F8"/>
+      <ellipse cx="29" cy="39" rx="7" ry="8" fill="#B7835B"/>
+      <ellipse cx="67" cy="39" rx="7" ry="8" fill="#B7835B"/>
+      <ellipse cx="29" cy="40" rx="3.8" ry="4.5" fill="#F4C2D6"/>
+      <ellipse cx="67" cy="40" rx="3.8" ry="4.5" fill="#F4C2D6"/>
+      <rect x="20" y="38" width="56" height="42" rx="21" fill="#CE9A70"/>
+      <ellipse cx="48" cy="63" rx="15" ry="10.5" fill="#B7835B"/>
+      <ellipse cx="30" cy="59" rx="5.5" ry="3.2" fill="#E586AA" opacity="0.65"/>
+      <ellipse cx="66" cy="59" rx="5.5" ry="3.2" fill="#E586AA" opacity="0.65"/>
+      <path d="M32 51 Q35 48 38 51" fill="none" stroke="#3D2C27" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M58 51 Q61 48 64 51" fill="none" stroke="#3D2C27" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="48" cy="58" rx="4" ry="2.8" fill="#5A3E2E"/>
+      <path d="M44 64 Q48 67.5 52 64" fill="none" stroke="#5A3E2E" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="48" cy="29" rx="12.5" ry="10" fill="#F59432"/>
+      <ellipse cx="44" cy="25.5" rx="3.5" ry="2" fill="#FFC37A" opacity="0.8"/>
+      <path d="M48 19.5 C48 15 49.5 13.5 51 13" fill="none" stroke="#5A3E2E" stroke-width="2" stroke-linecap="round"/>
+      <path d="M50 17 C55.5 12.5 63 14.5 62 19.5 C57.5 21 53 20 50 17 Z" fill="#2AAD67"/>
+    </svg>
+  `;
+
   function renderBalances() {
     const pairs = [
       computePairBalance(state.movimientos, ENYEL, PALEMA),
@@ -510,14 +541,17 @@
         }
 
         return `
-          <article class="balance-card ${isSettled ? 'settled' : ''}">
+          <article class="balance-row ${isSettled ? 'settled' : ''}">
             <div class="balance-left">
               <div class="pair-badges">
                 <span class="entity-badge entity-${escapeHtml(pair.entityA)}">${escapeHtml(pair.entityA)}</span>
                 <span class="pair-arrow">↔</span>
                 <span class="entity-badge entity-${escapeHtml(pair.entityB)}">${escapeHtml(pair.entityB)}</span>
               </div>
-              <p class="balance-status ${isSettled ? 'settled-text' : ''}">${escapeHtml(statusText)}</p>
+              <p class="balance-status ${isSettled ? 'settled-text' : ''}">
+                ${escapeHtml(statusText)}
+                ${isSettled ? `<span class="settled-mandarina">${TANGERINE_SVG(16)}</span>` : ''}
+              </p>
             </div>
             <div class="balance-right">
               <span class="balance-amount ${isSettled ? 'settled-amount' : ''}">
@@ -573,8 +607,8 @@
     if (items.length === 0) {
       els.movementsList.innerHTML = `
         <div class="empty-state">
-          <span class="empty-state-emoji" aria-hidden="true">🫧</span>
-          <p>No hay movimientos para este filtro todavía.</p>
+          ${CAPY_EMPTY_SVG}
+          <p>Todo tranquilo por aquí · Aún no hay movimientos en este filtro</p>
         </div>
       `;
       return;
@@ -583,7 +617,7 @@
     const typeMeta = {
       deuda: { icon: '↗', label: 'Deuda', cls: 'type-deuda', amountCls: 'amount-deuda' },
       pago: { icon: '✓', label: 'Abono', cls: 'type-pago', amountCls: 'amount-pago' },
-      cuota: { icon: '★', label: 'Cuota', cls: 'type-cuota', amountCls: 'amount-cuota' }
+      cuota: { icon: TANGERINE_SVG(20), label: 'Cuota', cls: 'type-cuota', amountCls: 'amount-cuota' }
     };
 
     els.movementsList.innerHTML = items
