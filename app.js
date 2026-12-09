@@ -19,7 +19,6 @@
 
   const STORAGE_DEMO_KEY = 'capicuentas_demo_v1';
   const STORAGE_CACHE_KEY = 'capicuentas_cache_v1';
-  const STORAGE_THEME_KEY = 'capicuentas_theme_v1';
 
   const MONTHS_ES = [
     'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
@@ -45,9 +44,6 @@
 
   const els = {
     btnSync: $('btn-sync'),
-    btnTheme: $('btn-theme'),
-    iconMoon: $('icon-moon'),
-    iconSun: $('icon-sun'),
     btnInfo: $('btn-info'),
     demoBanner: $('demo-banner'),
     btnOpenInfoBanner: $('btn-open-info-banner'),
@@ -225,28 +221,6 @@
       inputEl.value = formatted;
       if (typeof onChange === 'function') onChange();
     });
-  }
-
-  // --- Theme ---
-  function initTheme() {
-    const saved = localStorage.getItem(STORAGE_THEME_KEY);
-    if (saved === 'dark') {
-      applyTheme('dark');
-    } else {
-      applyTheme('light');
-    }
-  }
-
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_THEME_KEY, theme);
-    if (theme === 'dark') {
-      els.iconMoon.classList.add('hidden');
-      els.iconSun.classList.remove('hidden');
-    } else {
-      els.iconMoon.classList.remove('hidden');
-      els.iconSun.classList.add('hidden');
-    }
   }
 
   // --- Demo Seed Data ---
@@ -947,11 +921,6 @@
       }
     });
 
-    els.btnTheme.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
     els.btnInfo.addEventListener('click', () => els.modalInfo.classList.remove('hidden'));
     els.btnOpenInfoBanner.addEventListener('click', () => els.modalInfo.classList.remove('hidden'));
     els.btnCloseInfo.addEventListener('click', () => els.modalInfo.classList.add('hidden'));
@@ -1133,7 +1102,8 @@
   }
 
   // --- Init ---
-  initTheme();
+  localStorage.removeItem('capicuentas_theme_v1');
+  document.documentElement.removeAttribute('data-theme');
   bindEvents();
   registerServiceWorker();
   fetchInitialData();

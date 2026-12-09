@@ -1,4 +1,4 @@
-const CACHE_NAME = 'capicuentas-v2';
+const CACHE_NAME = 'capicuentas-v3';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
